@@ -45,9 +45,10 @@ fi
 
 echo -e "${YELLOW}Step 3: Checking MongoDB installation...${NC}"
 if ! command -v mongod &> /dev/null; then
-    echo "Installing MongoDB..."
-    wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
-    echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
+    echo "Installing MongoDB 5.0 (compatible with this system)..."
+    # Use MongoDB 5.0 which is compatible with newer Ubuntu versions
+    wget -qO - https://www.mongodb.org/static/pgp/server-5.0.asc | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-server-5.0.gpg
+    echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-5.0.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/5.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-5.0.list
     sudo apt-get update -qq
     sudo apt-get install -y mongodb-org
     sudo systemctl start mongod
