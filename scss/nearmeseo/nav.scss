@@ -1,0 +1,131 @@
+.nearmeseo {
+
+  .top-bar {
+    font-size: 16px;
+    a {
+      text-decoration: none;
+    }
+    @media(max-width: 767px) {
+      font-size: 13px;
+    }
+  }
+  .navbar.navbar-light {
+    margin-bottom: 0;
+    .nav-item {
+      display: flex;
+      align-items: center;
+    }
+  }
+  nav {
+    .navbar-collapse {
+      justify-content: flex-end;
+    }
+  }
+  .navbar-light .navbar-toggler {
+    border:none;
+  }
+  .navbar-expand-lg .navbar-nav.main-navbar{
+    a {
+      color: #333;
+      font-weight: 600;
+      margin-right: 15px;
+    }
+    .btn {
+      font-weight: 600;
+      padding: 5px 25px;
+      border-width: 2px;
+    }
+    @media (min-width: 992px) {
+      .dropdown-menu {
+        border-radius: 25px;
+        &.mega-menu {
+          width: 710px;
+          padding: 0;
+
+        }
+        &.serve {
+          padding: 0;
+          width: 220px;
+          .left {
+            .dropdown-item {
+              padding: 0.25rem 1rem;
+            }
+          }
+        }
+        >.row {
+          margin: 0;
+          justify-content: center;
+        }
+          .left {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            background: #333;
+            border-radius: 25px;
+            .dropdown-item {
+              border-bottom: 2px solid transparent;
+              padding: 0.25rem;
+
+              .nav-link {
+                color: #fff;
+                padding-right: 0.5rem;
+                padding-left: 0.5rem;
+                margin-right: 0;
+                font-size: 18px;
+
+              }
+              .nav-link:hover, .nav-link:focus {
+                color: #fff;
+
+              }
+            }
+            .dropdown-item:hover, .dropdown-item:focus {
+                background-color: transparent;
+                border-bottom: 2px solid $primary;
+            }
+
+          }
+          .col-lg-7 {
+            padding-top: 15px;
+            padding-bottom: 15px;
+
+            .dropdown-item {
+
+              border-bottom: 2px solid transparent;
+              padding: 0.25rem;
+              white-space: pre-line;
+
+              .nav-link {
+                padding-right: 0.25rem;
+                padding-left: 0.25rem;
+                margin-right: 0;
+                font-size: 15px;
+              }
+              .nav-link:hover, .nav-link:focus {
+              }
+            }
+            .dropdown-item:hover, .dropdown-item:focus {
+            }
+
+          }
+      }
+      .nav-link {
+        padding-right: 1rem;
+        padding-left: 1rem;
+        margin-right: 25px;
+      }
+
+    }
+    @media(max-width: 767px) {
+      font-size: 18px;
+      font-weight: 600;
+      .nav-item {
+        text-align: center;
+      }
+      .btn {
+        font-size: 18px;
+
+      }
+    }
+  }
+
+}

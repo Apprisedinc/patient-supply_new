@@ -1,0 +1,44 @@
+
+$enable-shadows: true;
+$primary: #00D2A4;
+$secondary: #00CDF0;
+
+$body-color:  #151515;
+$body-bg: #fff;
+
+// @import '../node_modules/bootstrap/scss/bootstrap.scss';
+@import 'nav.scss';
+@import 'footer.scss';
+@import 'homepage.scss';
+@import 'services.scss';
+
+.nearmeseo {
+
+.section {
+  position: relative;
+}
+body {
+  font-family: "Montserrat", sans-serif;
+  color: #39383A;
+}
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
+  font-weight: bold;
+  font-family: "Montserrat", sans-serif;
+}
+.btn {
+  border-radius: 25px;
+  font-weight: 600;
+  padding: 10px 15px;
+
+}
+.btn-secondary, .btn-primary {
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 15px;
+}
+
+}

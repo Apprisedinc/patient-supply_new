@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://apprisedmarketing.com/
+
+# Sitemaps
+Sitemap: https://apprisedmarketing.com/sitemap.xml
