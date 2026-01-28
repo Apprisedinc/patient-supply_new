@@ -19,9 +19,11 @@ export default async (req, res) => {
  // const { token } = JSON.parse(auth);
 
   // Connect to database
-  const dbUrl = process.env.DB || "mongodb://localhost:27017/apprised-dashboard";
+  const dbUrl = process.env.DB || "mongodb://127.0.0.1:27017/apprised-dashboard";
   const client = new MongoClient(dbUrl, {
-    useUnifiedTopology: true
+    useUnifiedTopology: true,
+    serverSelectionTimeoutMS: 5000, // 5 second timeout
+    connectTimeoutMS: 5000
   });
   try {
     await client.connect();

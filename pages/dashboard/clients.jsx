@@ -1,4 +1,4 @@
-ts n"use strict";
+"use strict";
 
 import React, { useState } from "react";
 import {
