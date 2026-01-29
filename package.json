@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "extract-case-study": "node extract-case-study.js",
     "dev-2": "cross-env NODE_OPTIONS=--openssl-legacy-provider next dev",
     "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider next build",
     "export": "next export",
@@ -18,7 +19,6 @@
     "aos": "^2.3.4",
     "availity-reactstrap-validation": "^2.6.1",
     "axios": "^0.19.2",
-    "bcrypt": "^3.0.8",
     "bcryptjs": "^3.0.3",
     "body-parser": "^1.19.0",
     "bootstrap": "^4.5.2",
@@ -94,6 +94,7 @@
     "yup": "^0.27.0"
   },
   "devDependencies": {
+    "puppeteer": "^23.11.1",
     "sass": "^1.94.2"
   }
 }

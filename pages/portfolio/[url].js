@@ -108,7 +108,10 @@ class PageWorkDetail extends Component {
                                         <CounterBox counters={this.state.counters} />
                                     </Row>
                                     <div className="mt-4 pt-2">
-                                        <a href="#info" className="btn btn-primary"><i className="mdi mdi-arrow-down mr-1"></i>Learn how</a>
+                                        <a href="#info" className="btn btn-primary mr-2"><i className="mdi mdi-arrow-down mr-1"></i>Learn how</a>
+                                        {(this.props.caseData.website || (this.props.caseData.useCustomReadMoreLink && this.props.caseData.customReadMoreUrl)) && (
+                                          <a href={this.props.caseData.website || this.props.caseData.customReadMoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light">Visit Website</a>
+                                        )}
                                     </div>
 
                                 </div>

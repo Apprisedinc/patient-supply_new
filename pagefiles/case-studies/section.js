@@ -24,7 +24,7 @@ class Section extends Component {
                                 <Row className="align-items-center">
                                 <Col lg="12" md="12" >
                                     <div className="title-heading text-center">
-                                        <p className="h1"><span className="text-primary">Recent</span> Projects</p>
+                                        <p className="h1">A Few of Our <span className="text-primary">Recent</span> Projects</p>
                                         <p className="mb-5 pb-4 text-center">A short list of successes selected from our large client base:</p>
                                     </div>
                                 </Col>

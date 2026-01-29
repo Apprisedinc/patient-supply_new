@@ -765,16 +765,20 @@
     }
   }
 }
+// Unified scroll speed for desktop + mobile (same duration, slower)
+$site-screen-scroll-duration: 24s;
+$site-screen-scroll-delay: 1s;
+
 .slick-active {
   .site-screens {
     .site-screen-mobile.aos-animate {
       .site-screen-mobile-inner {
-        animation: scrollDownThenTopMobileSlider 16s ease 1s forwards;
+        animation: scrollDownThenTopMobileSlider $site-screen-scroll-duration ease-in-out $site-screen-scroll-delay forwards;
       }
     }
     .site-screen-desktop.aos-animate {
       .site-screen-desktop-inner {
-        animation: scrollDownThenTopDesktopSlider 16s ease 1s forwards;
+        animation: scrollDownThenTopDesktopSlider $site-screen-scroll-duration ease-in-out $site-screen-scroll-delay forwards;
       }
     }
     
@@ -824,9 +828,8 @@
       transition: all 1s ease;
     }
     
-    // Animation for desktop when in view
     .site-screen-desktop.aos-animate .site-screen-desktop-inner {
-      animation: scrollDownThenTopDesktop 16s ease 1s forwards;
+      animation: scrollDownThenTopDesktop $site-screen-scroll-duration ease-in-out $site-screen-scroll-delay forwards;
     }
     
     @keyframes scrollDownThenTopDesktop {
@@ -861,9 +864,8 @@
       overflow: hidden;
     }
     
-    // Animation for mobile when in view
     .site-screen-mobile.aos-animate .site-screen-mobile-inner {
-      animation: scrollDownThenTopMobile 16s ease 1s forwards;
+      animation: scrollDownThenTopMobile $site-screen-scroll-duration ease-in-out $site-screen-scroll-delay forwards;
     }
     
     @keyframes scrollDownThenTopMobile {

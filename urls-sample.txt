@@ -1,0 +1,4 @@
+# One website per line. Optional: url | title | slug
+# Lines starting with # are ignored.
+# https://example.com
+# https://client.com | Client Name | client-name

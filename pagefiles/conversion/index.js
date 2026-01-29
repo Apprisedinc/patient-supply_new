@@ -157,8 +157,10 @@ class Index extends Component {
 
                <Slider action={this.togglemodal}/>
 
-               <Ebook action={this.togglemodal} />
-               <About action={this.togglemodal} />
+               <div className="ebook-about-group">
+                 <Ebook action={this.togglemodal} />
+                 <About action={this.togglemodal} />
+               </div>
                <WillHelp action={this.togglemodal} />
                <Help2 action={this.togglemodal} />
                <Features action={this.togglemodal} />

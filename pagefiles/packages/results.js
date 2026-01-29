@@ -209,12 +209,13 @@ class Testi extends Component {
                                 <Col sm='5' className="pr-md-5 mb-2 mb-md-0">
                                   <div className="text-left client-logo-top mb-3 pr-md-5 mr-md-5 "  data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100"><img src={client.logo} className="img-fluid"/></div>
                                   <div className="d-none d-sm-block pb-3">
-                                  <p className="text-white para "  >{client.shortdesc}... <Link href={`/portfolio/${client.url}`}><a>[continued]</a></Link> </p>
+                                  <p className="text-white para "  >{client.shortdesc || client.desc || ""}</p>
                                   </div>
-                                  <div className="mt-3 d-none d-sm-block">
-                                    <a href={"/portfolio/"+client.url}  className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block" >View Case Study</a>
-                                    <a href="/portfolio" className="btn btn-primary m-0 mb-3 d-block d-md-inline-block ">Full Portfolio</a>
-                                  </div>
+                                  {(client.website || (client.useCustomReadMoreLink && client.customReadMoreUrl)) && (
+                                    <div className="mt-3 d-none d-sm-block">
+                                      <a href={client.website || client.customReadMoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block">Visit Website</a>
+                                    </div>
+                                  )}
 
                                 </Col>
                                 <Col sm='7' className="rounded ">
@@ -223,7 +224,7 @@ class Testi extends Component {
                                             <div className="site-screen-desktop-inner" style={{ backgroundImage: "url(/"+client.fullpagedesktop.replace(/\\/g, '/')+")" }}>
                                             </div>
                                           </div> }
-                                      {client.fullpagemobile && <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
+                                      {client.fullpagemobile && <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
                                         <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}>
                                         </div>
                                         <div className="site-screen-mobile-inner" style={{ backgroundImage: "url(/"+client.fullpagemobile.replace(/\\/g, '/')+")" }}>
@@ -231,12 +232,13 @@ class Testi extends Component {
                                       </div>}
                                   </div>
                                   <div className="d-block d-sm-none mt-3">
-                                  <p className="text-white para"  >{client.desc}</p>
+                                  <p className="text-white para"  >{client.shortdesc || client.desc || ""}</p>
                                   </div>
-                                  <div className="mt-4 d-block d-sm-none">
-                                    <a href={`/portfolio/${client.url}`}  className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block" >View Case Study</a>
-                                    <a href="/portfolio" className="btn btn-primary m-0 mb-3 d-block d-md-inline-block ">Full Portfolio</a>
-                                  </div>
+                                  {(client.website || (client.useCustomReadMoreLink && client.customReadMoreUrl)) && (
+                                    <div className="mt-4 d-block d-sm-none">
+                                      <a href={client.website || client.customReadMoreUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block">Visit Website</a>
+                                    </div>
+                                  )}
 
                                 </Col> 
                               </Row>
@@ -261,11 +263,11 @@ class Testi extends Component {
                                 </Col>
                                 <Col sm='7' className="rounded ">
                                   <div className="site-screens" >
-                                    <div className="site-screen-desktop"  data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" style={{ backgroundImage: `url(${laptop})` }}>
+<div className="site-screen-desktop"  data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" style={{ backgroundImage: `url(${laptop})` }}>
                                       <div className="site-screen-desktop-inner" style={{ backgroundImage: `url(${client.desktop})` }}>
-                                      </div>
-                                    </div>
-                                    <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
+                                            </div>
+                                          </div>
+                                    <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
                                       <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}>
                                       </div>
                                       <div className="site-screen-mobile-inner" style={{ backgroundImage: `url(${client.mobile})` }}>

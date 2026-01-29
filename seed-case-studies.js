@@ -8,7 +8,7 @@ const caseStudies = [
   {
     title: "SANY New York",
     url: "sany-new-york",
-    shortdesc: "SANY New York is one of the most well known and growing industrial equipment supplier in the US. Our team built a fully responsive website that focuses on SANY's New York Website with the flexibility to add more as the company",
+    shortdesc: "SANY New York is one of the most well known and growing industrial equipment suppliers in the US. Our team built a fully responsive website that focuses on SANY's New York presence with the flexibility to add more as the company grows.",
     logo: "images/client/logo-sany-ny.png",
     fullpagedesktop: "images/screens/sany-new-york.jpg",
     fullpagemobile: "images/screens/sany-new-york-mobile.jpg",
@@ -21,7 +21,7 @@ const caseStudies = [
   {
     title: "Upstate Steel",
     url: "upstate-steel",
-    shortdesc: "SANY New York is one of the most well known and growing industrial equipment supplier in the US. Our team built a fully responsive website that focuses on SANY's New York Website with the flexibility to add more as the company",
+    shortdesc: "Upstate Steel is one of the most recognizable brands in the Western New York industrial scene. We built a fully responsive website and helped increase their traffic and visibility.",
     logo: "images/client/upstateSteelLogo.png",
     fullpagedesktop: "images/screens/upstate-steel.jpg",
     fullpagemobile: "images/screens/upstate-steel-mobile.jpg",
@@ -33,7 +33,7 @@ const caseStudies = [
   {
     title: "Buffalo Auto Skins",
     url: "buffalo-auto-skins",
-    shortdesc: "Buffalo Auto Skins is a premier Luxury Vinyl Wrap company located in Buffalo, NY. Featuring Austin Weil, one of the top rated Vinyl Wrap experts in the industry. With their incredibly unique work and distinctive culture, we knew right away that Buffalo Auto Skins would be a good",
+    shortdesc: "Buffalo Auto Skins is a premier Luxury Vinyl Wrap company in Buffalo, NY, featuring Austin Weil, one of the top rated experts in the industry. With their unique work and distinctive culture, we knew Buffalo Auto Skins would be a great fit. We built their website and strengthened their online presence.",
     logo: "images/client/buffaloautoskins.png",
     fullpagedesktop: "images/screens/buffaloautoskins.jpg",
     fullpagemobile: "images/screens/buffaloautoskins-mobile.jpg",
@@ -45,7 +45,7 @@ const caseStudies = [
   {
     title: "Salon Sorella",
     url: "salon-sorella",
-    shortdesc: "Salon Sorella is a newly introduced and fast growing beauty salon located on Main St. in Clarence, New York. They offer a range of services such as women's cuts, lash & hair extensions, and coloring. Salon Sorella contacted Apprised Marketing to improve their online presence & lead acquisition. After a few short weeks, we were able to increase lead acquisition by 238% as well as reduce the cost per lead by",
+    shortdesc: "Salon Sorella is a fast growing beauty salon on Main St. in Clarence, New York, offering women's cuts, lash and hair extensions, and coloring. They contacted Apprised to improve their online presence and lead acquisition. After a few short weeks, we increased lead acquisition by 238% and reduced the cost per lead significantly.",
     logo: "images/client/salonsorella logo.png",
     videoimg: "images/work/salon-sorella.thumb.jpg",
     video1: "images/work/salon-sorella.webm",
@@ -60,7 +60,7 @@ const caseStudies = [
   {
     title: "Switala Berner",
     url: "switala-berner",
-    shortdesc: "Being a leader in Construction, Switala-Berner sought the help of Apprised to improve the performance of their website & lead acquisition efforts. After three months of working together, we were able to reduce the cost per lead by 497% while increasing conversion rates over 300% - and that was just the beginning. With campaign expansion and",
+    shortdesc: "Switala-Berner is a leader in construction. They sought Apprised's help to improve their website and lead acquisition. After three months, we reduced the cost per lead by 497% and increased conversion rates over 300%. With campaign expansion and ongoing optimization, results continue to grow.",
     logo: "images/client/SwitalaBernerLogo.png",
     videoimg: "images/work/switala.thumb.jpg",
     video1: "images/work/switala_VP8.webm",
@@ -73,7 +73,7 @@ const caseStudies = [
   {
     title: "Kistner Concrete",
     url: "kistner",
-    shortdesc: "Kistner Concrete, a leader in pre cast concrete had an established, successful business. Before working with Apprised Marketing, Kistner concrete's marketing efforts in their SEO & Website performance wasn't as good as they wanted it to be. They needed to find an agency that could adapt to their traffic-heavy industry while helping to surpass their competitors and gain and edge in their industry. Since starting to work with Apprised they've seen a 237%",
+    shortdesc: "Kistner Concrete, a leader in precast concrete, had an established business but wanted stronger SEO and web performance. They needed an agency that could adapt to their traffic-heavy industry. Since working with Apprised, they've seen a 237% increase in organic traffic and lead form submissions.",
     logo: "images/client/kistner.png",
     videoimg: "images/work/kistner.thumb.jpg",
     video1: "images/work/kistner.webm",
@@ -88,7 +88,7 @@ const caseStudies = [
   {
     title: "John Dugan",
     url: "mrdugan",
-    shortdesc: "John Dugan has been a teacher & tutor out of the D.C. area for over 15 years. Mr. Dugan specializes in preparing students for the HSPT and SSAT examinations. The COVID-19 pandemic changed Mr. Dugan's business model from in-person to online. Mr. Dugan contacted Apprised Marketing in hopes to create a brand new website and increase his online presence. Mr. Dugan has utilized",
+    shortdesc: "John Dugan has been a teacher and tutor in the D.C. area for over 15 years, specializing in HSPT and SSAT prep. The pandemic shifted his model from in-person to online. He contacted Apprised to build a new website and increase his online presence. Mr. Dugan has utilized our work to grow his tutoring practice.",
     logo: "images/client/mrdugan.png",
     videoimg: "images/work/mrdugan.thumb.jpg",
     video1: "images/work/mrdugan.webm",
@@ -97,12 +97,15 @@ const caseStudies = [
     service2: "Local SEO optimization",
     service3: "GMB Optimization + Premium Posts",
     service4: "High Tempo Landing Page Testing",
-    service5: "Social Media Management"
+    service5: "Social Media Management",
+    website: "https://mrdugan.net",
+    useCustomReadMoreLink: true,
+    customReadMoreUrl: "https://mrdugan.net"
   },
   {
     title: "Holiday Cards For Our Military Challenge",
     url: "militaryholidaycardchallenge",
-    shortdesc: "Holiday Cards For Our Military Challenge is a non-profit organization which sends personalized cards to our deployed U.S. troops. Since 2003, Dr. Laura Landerman-Garber has dedicated her free time to sending over 240,000+ cards to our troops. Holiday Cards For Our Military Challenge contacted Apprised Marketing looking to improve their website and",
+    shortdesc: "Holiday Cards For Our Military Challenge is a non-profit that sends personalized cards to deployed U.S. troops. Since 2003, Dr. Laura Landerman-Garber has sent over 240,000+ cards. They contacted Apprised to improve their website and reach more supporters.",
     logo: "images/client/military.png",
     videoimg: "images/work/militaryholidaycardchallenge.thumb.jpg",
     video1: "images/work/militaryholidaycardchallenge.webm",
@@ -122,12 +125,15 @@ const caseStudies = [
     fullpagedesktop: "images/clients/nzlabs.jpg",
     service1: "Website Development",
     service2: "Digital Marketing",
-    service3: "SEO Optimization"
+    service3: "SEO Optimization",
+    website: "https://nzlabs.io",
+    useCustomReadMoreLink: true,
+    customReadMoreUrl: "https://nzlabs.io"
   },
   {
     title: "Buffalos Best Flooring",
     url: "buffalos-best-flooring",
-    shortdesc: "Buffalo's Best Flooring needed a great looking website to get the word out about their flooring and installation service. Our developers designed a website to fit their brand and make it easy for consumers to learn about their services.",
+    shortdesc: "Buffalo's Best Flooring needed a great looking website to promote their flooring and installation services. Our developers designed a site to fit their brand and make it easy for consumers to learn about their offerings.",
     logo: "images/client/bbf.png",
     fullpagedesktop: "images/screens/buffalosbestflooring.jpg",
     fullpagemobile: "images/screens/buffalosbestflooring-mobile.jpg",
@@ -141,7 +147,10 @@ const caseStudies = [
     url: "largo-capital",
     shortdesc: "Largo Capital is a client of Apprised Marketing. We've worked together to improve their online presence and digital marketing efforts.",
     service1: "Website Development",
-    service2: "Digital Marketing"
+    service2: "Digital Marketing",
+    website: "https://largocapital.com",
+    useCustomReadMoreLink: true,
+    customReadMoreUrl: "https://largocapital.com"
   },
   {
     title: "Fresh Wall Paint",

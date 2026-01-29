@@ -181,7 +181,7 @@ class PageWorkDetail extends Component {
                                           <div className="site-screen-desktop-inner" style={{ backgroundImage: `url(${desktopimg})` }}>
                                           </div>
                                         </div>
-                                        <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
+                                        <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
                                           <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}>
                                           </div>
                                           <div className="site-screen-mobile-inner" style={{ backgroundImage: `url(${mobileimg})` }}>

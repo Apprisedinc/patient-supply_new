@@ -153,7 +153,7 @@ class Work extends Component {
                                             <div className="site-screen-desktop" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" style={{ backgroundImage: `url(${laptop})` }}>
                                               <div className="site-screen-desktop-inner" style={{ backgroundImage: "url(/"+client.fullpagedesktop.replace(/\\/g, '/')+")" }}></div>
                                             </div>
-                                            <div className="site-screen-mobile" data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
+                                            <div className="site-screen-mobile" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
                                               <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}></div>
                                               <div className="site-screen-mobile-inner" style={{ backgroundImage: "url(/"+client.fullpagemobile.replace(/\\/g, '/')+")" }}></div>
                                             </div>
@@ -182,7 +182,7 @@ class Work extends Component {
                                   <Col sm='8' className=" mb-2 mb-md-0">
                                     <div className="">
                                     <p className=" h2" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100" >{client.title}</p>
-                                    <p className="client-info para" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200" >{client.shortdesc}... <a href={"/portfolio/"+client.url} className="text-primary">continued</a></p>
+                                    <p className="client-info para" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200" >{client.shortdesc || client.desc || ""}</p>
                                     <ul className="client-services">
 
                                     { client.service1 &&  <li data-aos="fade-left" data-aos-duration="800" data-aos-delay={400}>{client.service1}</li> }
@@ -196,19 +196,19 @@ class Work extends Component {
                                     </ul>
                                     </div>
 
-                                    {!client.hideReadMoreButton && (
+                                    {(client.website || (client.useCustomReadMoreLink && client.customReadMoreUrl)) && (
                                       <div className="mt-2">
-                                      <a 
-                                        href={client.useCustomReadMoreLink && client.customReadMoreUrl ? client.customReadMoreUrl : "/portfolio/"+client.url} 
-                                        className="btn btn-primary m-0 d-block d-md-inline-block" 
-                                        data-aos="zoom-in" 
-                                        data-aos-duration="800" 
-                                        data-aos-delay="100"
-                                        target={client.useCustomReadMoreLink && client.customReadMoreUrl && (client.customReadMoreUrl.startsWith("http://") || client.customReadMoreUrl.startsWith("https://")) ? "_blank" : undefined}
-                                        rel={client.useCustomReadMoreLink && client.customReadMoreUrl && (client.customReadMoreUrl.startsWith("http://") || client.customReadMoreUrl.startsWith("https://")) ? "noopener noreferrer" : undefined}
-                                      >
-                                        {client.useCustomReadMoreLink && client.customReadMoreUrl ? "Visit Website" : "Read More"}
-                                      </a>
+                                        <a 
+                                          href={client.website || client.customReadMoreUrl} 
+                                          className="btn btn-primary m-0 mb-2 d-inline-block" 
+                                          data-aos="zoom-in" 
+                                          data-aos-duration="800" 
+                                          data-aos-delay="100"
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                        >
+                                          Visit Website
+                                        </a>
                                       </div>
                                     )}
                                   </Col>
@@ -229,7 +229,7 @@ class Work extends Component {
                                             <div className="site-screen-desktop-inner" style={{ backgroundImage: `url(${client.desktop})` }}>
                                             </div>
                                           </div>
-                                          <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
+                                          <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
                                             <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}>
                                             </div>
                                             <div className="site-screen-mobile-inner" style={{ backgroundImage: `url(${client.mobile})` }}>

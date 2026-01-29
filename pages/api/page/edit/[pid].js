@@ -1,6 +1,6 @@
 "use strict";
 
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { MongoClient } from "mongodb";
 
 const saltRounds = 12;

@@ -37,34 +37,32 @@ class BlockContainer extends Component {
       const fData = new FormData(event.target);
       var object = {};
       fData.forEach((value, key) => {
-          // Reflect.has in favor of: object.hasOwnProperty(key)
-          if(!Reflect.has(object, key)){
-              object[key] = value;
-              return;
-          }
-          if(!Array.isArray(object[key])){
-              object[key] = [object[key]];    
-          }
+          if (!Reflect.has(object, key)) { object[key] = value; return; }
+          if (!Array.isArray(object[key])) object[key] = [object[key]];
           object[key].push(value);
       });
 
-      document.getElementById('preloader').classList.remove('d-none');
+      const preloader = document.getElementById('preloader');
+      if (preloader) preloader.classList.remove('d-none');
 
-      axios({
-        method: "POST",
-        url:"api/contact",
-        data:  object
-      }).then((response)=>{
-        document.getElementById('preloader').classList.add('d-none');
-
-        if (response.data.sent == true){
-          document.querySelector('#trialform2 .form-after').classList.remove('d-none');
-          document.querySelector('#trialform2 .feature-form').classList.add('d-none');
-        }else {
-          this.state.message = response.data.message;
-        }
-        this.setState({Contactvisible : true});
-      });
+      axios.post("/api/contact", object)
+        .then((response) => {
+          if (preloader) preloader.classList.add('d-none');
+          if (response.data.sent === true) {
+            const after = document.querySelector('#trialform2 .form-after');
+            const form = document.querySelector('#trialform2 .feature-form');
+            if (after) after.classList.remove('d-none');
+            if (form) form.classList.add('d-none');
+          } else {
+            this.setState({ message: response.data.message || "Something went wrong." });
+          }
+          this.setState({ Contactvisible: true });
+        })
+        .catch((err) => {
+          if (preloader) preloader.classList.add('d-none');
+          const msg = err.response?.data?.message || err.message || "Failed to send. Please try again or call us.";
+          this.setState({ message: msg, Contactvisible: true });
+        });
   }
 
 
@@ -124,7 +122,7 @@ class BlockContainer extends Component {
                                           </Col>
                                             <Col lg={12}>
                                             <FormGroup >
-                                              <Input name="link" id="link" type="textarea" value={this.state.yourMessage}   onChange={e => this.setState({ yourMessage: e.target.value })} className="form-control" placeholder="Message"/>
+                                              <Input name="message" id="message" type="textarea" value={this.state.yourMessage} onChange={e => this.setState({ yourMessage: e.target.value })} className="form-control" placeholder="Message"/>
 
                                             </FormGroup>
 

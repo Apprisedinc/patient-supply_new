@@ -211,3 +211,21 @@
     }
   }
 }
+
+// Case studies "Want to see more" CTA – prevent cut-off, match button heights
+.case-studies-cta {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+.case-studies-cta-btns {
+  overflow: visible;
+}
+.case-studies-cta-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

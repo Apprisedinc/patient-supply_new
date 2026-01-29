@@ -30,28 +30,27 @@ class ContactForm extends Component {
         const fData = new FormData(event.target);
         var object = {};
         fData.forEach((value, key) => {
-            // Reflect.has in favor of: object.hasOwnProperty(key)
-            if(!Reflect.has(object, key)){
-                object[key] = value;
-                return;
-            }
-            if(!Array.isArray(object[key])){
-                object[key] = [object[key]];    
-            }
+            if (!Reflect.has(object, key)) { object[key] = value; return; }
+            if (!Array.isArray(object[key])) object[key] = [object[key]];
             object[key].push(value);
         });
-        var json = JSON.stringify(object);
-        
-        document.getElementById('preloader').classList.remove('d-none');
-        axios.post(
-          "/api/contact",object).then((response)=>{
-          if (response.data.sent === true){
-            document.getElementById('preloader').classList.add('d-none');
-          }else {
-            this.state.message = response.data.message;
-          }
-          this.setState({Contactvisible : true});
-        });
+
+        const preloader = document.getElementById('preloader');
+        if (preloader) preloader.classList.remove('d-none');
+
+        axios.post("/api/contact", object)
+          .then((response) => {
+            if (preloader) preloader.classList.add('d-none');
+            this.setState({
+              message: response.data.sent ? "Thank you. We will get back to you within 24 hours." : (response.data.message || "Something went wrong."),
+              Contactvisible: true,
+            });
+          })
+          .catch((err) => {
+            if (preloader) preloader.classList.add('d-none');
+            const msg = err.response?.data?.message || err.message || "Failed to send. Please try again or email us directly.";
+            this.setState({ message: msg, Contactvisible: true });
+          });
     }
 
     render() {
@@ -97,7 +96,7 @@ class ContactForm extends Component {
                                       <p className="h3 text-uppercase text-center text-white">Get In Touch</p>
                                       <div className="div-line-2 my-4"></div>
                                       <Alert color="info" isOpen={this.state.Contactvisible} toggle={()=>{ this.setState({Contactvisible : !this.state.Contactvisible}) }}>
-                                          Thank you. We will get back to you within 24 hours.
+                                          {this.state.message}
                                       </Alert>
                                       <Form onSubmit={this.handleSubmit}>
                                           <Row className="mt-4">
