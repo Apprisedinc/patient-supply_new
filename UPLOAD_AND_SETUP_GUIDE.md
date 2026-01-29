@@ -4,6 +4,58 @@ Detailed guide for Steps 3 and 4 of AWS Lightsail deployment.
 
 ---
 
+## Push to GitHub (edit on another PC)
+
+Use this to upload your project to GitHub so you can clone and edit it on another computer.
+
+### 1. Install Git (if needed)
+
+- **Windows:** Download and install [Git for Windows](https://git-scm.com/download/win). Restart your terminal/IDE after installing.
+- **Mac:** `xcode-select --install` or install from [git-scm.com](https://git-scm.com/download/mac).
+
+### 2. Create a new repository on GitHub
+
+1. Go to [github.com](https://github.com) and sign in.
+2. Click **"+"** → **"New repository"**.
+3. Name it (e.g. `apprised-marketing`), leave it **empty** (no README, no .gitignore).
+4. Click **Create repository**.
+5. Copy the repository URL (e.g. `https://github.com/yourusername/apprised-marketing.git`).
+
+### 3. Push your code from this PC
+
+Open **PowerShell** or **Command Prompt** and run (replace the path and repo URL with yours):
+
+```powershell
+cd "C:\Users\User\Downloads\apprised_marketing-main\apprised_marketing-main"
+
+# If this folder is not yet a Git repo:
+git init
+git add .
+git commit -m "Initial commit - all project files"
+
+# Add your GitHub repo (use YOUR repo URL from step 2)
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+# Push (use "main" or "master" depending on your GitHub default)
+git branch -M main
+git push -u origin main
+```
+
+If Git asks for credentials, use your GitHub username and a **Personal Access Token** (not your password):  
+GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Generate new token**.
+
+### 4. On your other PC
+
+```powershell
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+cd YOUR_REPO_NAME
+npm install
+```
+
+Then run the app with `npm run dev` (and start MongoDB if you use it locally).
+
+---
+
 ## Prerequisites
 
 ✅ You have created a Lightsail instance  
@@ -20,10 +72,7 @@ You have **3 options**. Choose the one that works best for you:
 
 ### Option A: Using Lightsail Browser Terminal (Easiest - No SSH Keys Needed)
 
-#### 3A.1 Connect to Instance
-1. Go to AWS Lightsail dashboard
-2. Click on your instance
-3. Click **"Connect using SSH"** button (opens browser terminal)
+#### 3A.1 Connect to Instancehjnfgvct using SSH"** button (opens browser terminal)
 
 #### 3A.2 Create Project Directory
 In the browser terminal, type:
