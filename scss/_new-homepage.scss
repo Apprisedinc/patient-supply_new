@@ -581,58 +581,173 @@
 }
 
 .apprised-results-clients {
-  padding: 15px 0;
+  padding: 30px 0;
+  margin-bottom: 0;
+  background-color: #ffffff;
+  overflow: hidden;
 
-  .client-logos {
-    display: flex;
-    margin: 0 -10px;
+  .client-logos-wrapper {
+    width: 100%;
+    padding: 0;
+  }
 
-    flex-wrap: wrap;
-
-    .client-logo {
-
-      flex: 0 0 20%;
-      max-width: 20%;
-      display: inline-block;
-      padding: 0 20px;
-
-      .inner {
-        opacity: 0.5;
-        transition: ease .5s all;
-        height: 80px;
-        line-height: 80px;
+  .client-logos-slider {
+    width: 100%;
+    
+    .slick-slide {
+      padding: 0 !important;
+      margin: 0 !important;
+      outline: none;
+      width: 20% !important; // 5 slides = 20% each for even spacing
+      
+      > div {
+        margin: 0;
+        padding: 0;
         width: 100%;
-        cursor: pointer;
-        text-align: center;
-
-        &.active,
-        &:hover {
-          opacity: 1;
-        }
-
-        img {
-          max-width: 100%;
-          max-height: 100%;
-          display: inline;
-          vertical-align: middle;
-        }
-
       }
+    }
+    
+    .slick-slide.slick-cloned {
+      width: 20% !important;
+    }
 
-      width: 20%;
+    .slick-track {
+      display: flex !important;
+      align-items: center;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    
+    .slick-list {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    
+    // Ensure even spacing - each slide takes equal width (5 slides = 20% each)
+    .slick-slide {
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 20% !important;
+      
+      > div {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+    }
+    
+    .slick-slide.slick-cloned {
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 20% !important;
+    }
 
-      @media(max-width: 767px) {
-        flex: 0 0 50%;
-        max-width: 50%;
-        width: 50%;
-
-        &:nth-child(n+5) {
-          display: none;
-        }
+    .slick-arrow {
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      
+      &.slick-prev {
+        left: 20px;
+      }
+      
+      &.slick-next {
+        right: 20px;
+      }
+      
+      &::before {
+        font-size: 30px;
+        color: #333333;
+      }
+      
+      &:hover::before {
+        color: #000000;
       }
     }
 
-    @media(max-width: 767px) {}
+    .slick-slide {
+      padding: 0 !important;
+      margin: 0 !important;
+      
+      .client-logo-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 0;
+        margin: 0;
+        width: 100%;
+
+        .inner {
+          transition: ease .4s all;
+          height: 80px;
+          line-height: 80px;
+          width: 100%;
+          cursor: pointer;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 20px;
+          margin: 0;
+          box-sizing: border-box;
+
+          img {
+            max-width: 100%;
+            max-height: 70px;
+            display: inline-block;
+            vertical-align: middle;
+            object-fit: contain;
+            transition: ease .4s all;
+            filter: grayscale(100%) opacity(0.4);
+          }
+        }
+      }
+    }
+    
+    // Only the center logo is full color (JS-controlled class)
+    .client-logo-slide.logo-center .inner img {
+      filter: grayscale(0%) opacity(1) !important;
+      transform: scale(1.1);
+    }
+    
+    // Fallback: Slick's native center class
+    .slick-slide.slick-center .client-logo-slide .inner img {
+      filter: grayscale(0%) opacity(1) !important;
+      transform: scale(1.1);
+    }
+    
+    // Hover effect for non-centered slides
+    .client-logo-slide:not(.logo-center):hover .inner img {
+      filter: grayscale(50%) opacity(0.8);
+      transform: scale(1.05);
+    }
+    
+    // Hover effect for centered slide
+    .client-logo-slide.logo-center:hover .inner img {
+      filter: grayscale(0%) opacity(1) !important;
+      transform: scale(1.15);
+    }
+
+    @media(max-width: 767px) {
+      .slick-arrow {
+        width: 30px;
+        height: 30px;
+        
+        &.slick-prev {
+          left: 10px;
+        }
+        
+        &.slick-next {
+          right: 10px;
+        }
+        
+        &::before {
+          font-size: 20px;
+          color: #333333;
+        }
+      }
+    }
   }
 
   .client-logo-top {

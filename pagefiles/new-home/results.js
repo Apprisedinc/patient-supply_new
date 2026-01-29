@@ -98,7 +98,8 @@ class Testi extends Component {
             ],
             activeId: 0,
             nav1: null,
-            nav2: null
+            nav2: null,
+            logoCenterIndex: 0
 
         }
         this.handleClick = this.handleClick.bind(this);
@@ -114,6 +115,32 @@ class Testi extends Component {
       this.setState({
         nav1: this.slider1,
         nav2: this.slider2
+      });
+      // Debug: Log case studies received
+      const cases = this.props.cases || [];
+      const filtered = cases.filter(client => {
+        return client && !client.archived && client.url;
+      });
+      console.log('=== RESULTS COMPONENT DEBUG ===');
+      console.log('Total cases received:', cases.length);
+      console.log('Filtered case studies:', filtered.length);
+      console.log('Case studies data:', filtered);
+      console.log('==============================');
+      
+      // Add event listener for slider changes to update opacity
+      if (this.slider2) {
+        this.slider2.slickGoTo(0);
+      }
+    }
+    
+    handleLogoSliderChange = (currentSlide) => {
+      this.setState({ logoCenterIndex: currentSlide });
+    }
+    
+    // Get filtered cases for consistent use across component
+    getFilteredCases() {
+      return (this.props.cases || []).filter(client => {
+        return client && !client.archived && client.url;
       });
     }
 
@@ -156,26 +183,53 @@ class Testi extends Component {
         var settingsThumbs = {
           slidesToShow: 5,
           slidesToScroll: 1,
-          dots: true,
+          dots: false,
+          arrows: true,
           swipeToSlide: true,
           focusOnSelect: true,
-          infinite: false,
+          infinite: true,
+          autoplay: true,
+          autoplaySpeed: 2500,
+          speed: 500,
+          pauseOnHover: true,
+          centerMode: true,
+          centerPadding: '0px',
+          variableWidth: false,
           responsive: [
             {
               breakpoint: 1024,
               settings: {
-                slidesToShow: 5,
+                slidesToShow: 4,
                 slidesToScroll: 1,
-                dots: true
+                dots: false,
+                arrows: true,
+                autoplay: true,
+                centerMode: true,
+                centerPadding: '0px'
               }
             },
             {
               breakpoint: 768,
               settings: {
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                dots: false,
+                arrows: true,
+                autoplay: true,
+                centerMode: true,
+                centerPadding: '0px'
+              }
+            },
+            {
+              breakpoint: 480,
+              settings: {
                 slidesToShow: 2,
                 slidesToScroll: 1,
-                rows: 2,
-                slidesPerRow: 1
+                dots: false,
+                arrows: true,
+                autoplay: true,
+                centerMode: true,
+                centerPadding: '0px'
               }
             }
           ],
@@ -206,13 +260,18 @@ class Testi extends Component {
 
                       </div>
                       <div className="result-slider"id="resultslider">
+                      {(() => {
+                        const filteredCases = (this.props.cases || []).filter(client => {
+                          return client && !client.archived && client.url;
+                        });
+                        return filteredCases.length > 0 ? (
                       <Slider
                             {...settings}
                             ref={slider => (this.slider1 = slider)}
 
                         >
                                                       {
-                              this.props.cases.map((client, key) =>
+                              filteredCases.map((client, key) =>
                               <div key={key}>
                               <Row>
                                 <Col lg={{size: '6', order:2}} className="rounded ">
@@ -231,9 +290,17 @@ class Testi extends Component {
 
                                 </Col> 
                                 <Col lg={{size: '6', order:1}} className="pt-5 mt-5 pr-lg-5 mb-2 mb-md-0">
-                                  <div className="text-left client-logo-top mb-3 pr-md-5 mr-md-5 "  data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100"><img src={client.logowhite} className="img-fluid"/></div>
+                                  {(client.logowhite || client.logo) ? (
+                                    <div className="text-left client-logo-top mb-3 pr-md-5 mr-md-5 "  data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                                      <img src={client.logowhite || client.logo} className="img-fluid" alt={client.title || client.name || ""}/>
+                                    </div>
+                                  ) : (
+                                    <div className="text-left client-logo-top mb-3 pr-md-5 mr-md-5 "  data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                                      <h3 className="text-white">{client.title || client.name || "Case Study"}</h3>
+                                    </div>
+                                  )}
                                   <div className="pb-3">
-                                  <p className="text-white para "  >{client.shortdesc}...  </p>
+                                  <p className="text-white para "  >{client.shortdesc || client.desc || client.title || ""}...  </p>
                                   </div>
                                   <div className=" ">
                                     <a href={"/portfolio/"+client.url}  className="btn btn-outline-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block" >View Case Study</a>
@@ -246,63 +313,67 @@ class Testi extends Component {
                               </div>
                               )
                             }
-
-                            {
-/*                               this.state.clients.map((client, key) =>
-                              <div key={client.id}>
-                              <Row>
-                                <Col sm='5' className="pr-md-5 mb-2 mb-md-0">
-                                  <div className="text-left client-logo-top mb-3 pr-md-5 mr-md-5 "  data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100"><img src={client.logo} className="img-fluid"/></div>
-                                  <div className="d-none d-sm-block pb-3">
-                                  <p className="text-white para "  >{client.desc}... <Link href={client.url}><a>[continued]</a></Link> </p>
-                                  </div>
-                                  <div className="mt-3 d-none d-sm-block">
-                                    <a href={client.url}  className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block" >View Case Study</a>
-                                    <a href="/portfolio" className="btn btn-primary m-0 mb-3 d-block d-md-inline-block ">Full Portfolio</a>
-                                  </div>
-
-                                </Col>
-                                <Col sm='7' className="rounded ">
-                                  <div className="site-screens" >
-                                    <div className="site-screen-desktop"  data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" style={{ backgroundImage: `url(${laptop})` }}>
-                                      <div className="site-screen-desktop-inner" style={{ backgroundImage: `url(${client.desktop})` }}>
-                                      </div>
-                                    </div>
-                                    <div className="site-screen-mobile"  data-aos="fade-left" data-aos-duration="800" data-aos-delay="500">
-                                      <div className="site-screen-mobile-bg" style={{ backgroundImage: `url(${mobile})` }}>
-                                      </div>
-                                      <div className="site-screen-mobile-inner" style={{ backgroundImage: `url(${client.mobile})` }}>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className="d-block d-sm-none mt-3">
-                                  <p className="text-white para"  >{client.desc}</p>
-                                  </div>
-                                  <div className="mt-4 d-block d-sm-none">
-                                    <a href={client.url}  className="btn btn-primary m-0 mr-md-2 mb-3 d-block d-md-inline-block" >View Case Study</a>
-                                    <a href="/portfolio" className="btn btn-primary m-0 mb-3 d-block d-md-inline-block ">Full Portfolio</a>
-                                  </div>
-
-                                </Col>
-                              </Row>
-                              </div>
-                              )
- */                          }
                           </Slider>
+                        ) : (
+                          <div className="text-center py-5">
+                            <p className="text-white">No case studies available at this time.</p>
                           </div>
+                        );
+                      })()}
+                      </div>
                     </Container>
                 </section>
                 <section className="apprised-results-clients">
-                  <Container>
-                <div className="client-logos">
-                            {
-                              this.props.cases.map((client, key) =>
-                                  <div  className="client-logo" ><div  data-key={key}  className={ this.state.activeId === key ? "active inner" : "inner"  }    onClick={ this.handleClick.bind(this,key) }
->{client.logo && <img src={"/"+client.logo.replace(/\\/g, '/')}  className="img-fluid" data-aos="fade-up" data-aos-duration="700" data-aos-delay={0 + 100*key}/>} </div></div>
-                              )
-                          }
-                          </div>
-                          </Container>
+                  <div className="client-logos-wrapper">
+                    <div className="client-logos-slider">
+                      <Slider
+                        {...settingsThumbs}
+                        ref={slider => (this.slider2 = slider)}
+                        afterChange={this.handleLogoSliderChange}
+                        init={() => this.setState({ logoCenterIndex: 0 })}
+                      >
+                        {(() => {
+                          // Use the same filtered cases as the slider (by URL)
+                          // Show all case studies that have a URL, even if they don't have a logo yet
+                          const filteredCases = (this.props.cases || []).filter(client => {
+                            return client && !client.archived && client.url;
+                          });
+                          const centerIndex = this.state.logoCenterIndex;
+                          return filteredCases.map((client, key) =>
+                            <div key={key} className={"client-logo-slide" + (key === centerIndex ? " logo-center" : "")}>
+                              <div 
+                                data-key={key}  
+                                className={this.state.activeId === key ? "active inner" : "inner"}  
+                                onClick={this.handleClick.bind(this, key)}
+                                style={{padding: '0 20px', margin: 0}}
+                              >
+                                {(client.logo || client.logowhite) ? (
+                                  <img 
+                                    src={"/"+(client.logo || client.logowhite).replace(/\\/g, '/')}  
+                                    className="img-fluid" 
+                                    alt={client.title || client.name || ""}
+                                  />
+                                ) : (
+                                  <div className="logo-placeholder" style={{
+                                    height: '70px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    color: '#999',
+                                    fontSize: '14px',
+                                    textAlign: 'center',
+                                    padding: '0 10px'
+                                  }}>
+                                    {client.title || client.name || 'Logo'}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })()}
+                      </Slider>
+                    </div>
+                  </div>
                 </section>
               {/*     <div className="position-relative">
                     <div className="shape overflow-hidden text-white">

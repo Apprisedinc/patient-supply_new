@@ -29,33 +29,64 @@ export default async (req, res) => {
     await client.connect();
     const col = client.db(dbName).collection(colName);
 
-    // Filter out archived case studies by default (unless specifically requested)
-    const query = req.query.includeArchived === "true" ? {} : { archived: { $ne: true } };
+    // Check if we want featured case studies only (for homepage)
+    const featuredOnly = req.query.featured === "true";
     
-    const cases = await col.find(
-      query,
-      {
-      }
-    ).toArray();
+    // Build query - for homepage, get ALL non-archived cases (don't filter by featured)
+    let query = {};
+    if (!req.query.includeArchived || req.query.includeArchived !== "true") {
+      query.archived = { $ne: true };
+    }
+    
+    // Fetch all cases matching the query - don't filter by featured status
+    let cases = await col.find(query).toArray();
 
     // Initialize order for any case studies that don't have it
+    let maxOrder = -1;
+    const casesWithoutOrder = [];
+    
     for (let cs of cases) {
-      if (cs.order === undefined) {
-        await col.updateOne(
-          { _id: cs._id },
-          { $set: { order: 999999 } }
-        );
-        cs.order = 999999;
+      if (cs.order !== undefined && cs.order !== null && typeof cs.order === 'number') {
+        maxOrder = Math.max(maxOrder, cs.order);
+      } else {
+        casesWithoutOrder.push(cs);
       }
     }
+    
+    // Assign sequential orders to cases without order
+    for (let i = 0; i < casesWithoutOrder.length; i++) {
+      const newOrder = maxOrder + 1 + i;
+      await col.updateOne(
+        { _id: casesWithoutOrder[i]._id },
+        { $set: { order: newOrder } }
+      );
+      casesWithoutOrder[i].order = newOrder;
+    }
 
-    // Sort by order (ascending - lower numbers first)
-    cases.sort((a, b) => (a.order || 999999) - (b.order || 999999));
+    // Re-fetch to get all cases with updated orders, then sort by order
+    cases = await col.find(query).toArray();
+    
+    // Sort by order field (ascending - lower numbers first)
+    cases.sort((a, b) => {
+      const orderA = (a.order !== undefined && a.order !== null && typeof a.order === 'number') ? a.order : 999999;
+      const orderB = (b.order !== undefined && b.order !== null && typeof b.order === 'number') ? b.order : 999999;
+      return orderA - orderB;
+    });
+    
+    // If featured only, limit to 10 total for the logo slider
+    if (featuredOnly) {
+      cases = cases.slice(0, 10);
+    }
 
     // Alert if no user found
     if (!cases) {
       res.status(401).json({ message: "No case study found" });
     } else {
+      // Disable caching to ensure fresh data
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
       // Send all-clear with user data
       res.status(200).json({
         cases: cases

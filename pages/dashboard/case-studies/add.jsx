@@ -68,8 +68,10 @@ function Settings({ token, userData, reactive }) {
   const [loading, setLoading] = useState(false);
   const [networkErrors, setNetworkErrors] = useState(false);
 
-  const addCase = async (values, { setFieldError }) => {
+  const addCase = async (values, { setFieldError, setSubmitting }) => {
     setNetworkErrors(false);
+    console.log("Form submitted with values:", values);
+    console.log("Form errors:", Object.keys(values).filter(key => !values[key] && key === 'title' || key === 'url'));
 
        setLoading(true);
 
@@ -154,27 +156,39 @@ function Settings({ token, userData, reactive }) {
           headers: { "Content-Type": "application/json", authorization: JSON.stringify({ token }) },
           body: JSON.stringify(uplValues)
         });
+        const responseText = await response.text();
+        let responseData;
+        try {
+          responseData = JSON.parse(responseText);
+        } catch (e) {
+          responseData = { message: responseText || response.statusText };
+        }
+        
+        console.log("API Response:", response.status, responseData);
+        
         if (response.status === 200) {
           setLoading(false);
           Router.push("/dashboard/case-studies");
         } else if (response.status === 409) {
           setFieldError("url", "That url is already taken.");
+          setLoading(false);
         } else {
-          console.log("Adding failed.");
-          // https://github.com/developit/unfetch#caveats
-          let error = new Error(response.statusText);
-          error.response = response;
-          throw error;
+          console.error("Adding failed. Status:", response.status);
+          console.error("Response:", responseData);
+          throw new Error(responseData.message || response.statusText || "Failed to add case study");
         }
       } catch (err) {
         console.error(
           "You have an error in your code or there are network issues.",
           err
         );
+        console.error("Error details:", err.message, err.stack);
         setNetworkErrors(true);
+        alert("Failed to add case study: " + err.message + "\n\nCheck the browser console (F12) for more details.");
+      } finally {
+        setLoading(false);
+        setSubmitting(false);
       }
-
-    setLoading(false);
   }
   const fileUpload = async (file) => {
     const formData = new FormData();
@@ -225,33 +239,40 @@ function Settings({ token, userData, reactive }) {
                     <Row>
                       <Col className="" md="6">
                         <FormGroup>
-                          <label className="h6 text-dark">Title</label>
+                          <label className="h6 text-dark">Title <span className="text-danger">*</span></label>
                           <Input
                             name="title"
                             id="title"
                             type="text"
+                            placeholder="Enter case study title"
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            value={formik.values.title}
+                            value={formik.values.title || ""}
                             invalid={formik.touched.title && !!formik.errors.title}
                           />
                           <FormFeedback>{formik.errors.title}</FormFeedback>
-
+                          {formik.touched.title && formik.errors.title && (
+                            <small className="text-danger">{formik.errors.title}</small>
+                          )}
                         </FormGroup>
                       </Col>
                       <Col className="" md="6">
                         <FormGroup>
-                          <label className="h6 text-dark">Url</label>
+                          <label className="h6 text-dark">Url <span className="text-danger">*</span></label>
                           <Input
                             name="url"
                             id="url"
                             type="text"
+                            placeholder="case-study-url (letters, numbers, dashes, underscores only)"
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            value={formik.values.url}
+                            value={formik.values.url || ""}
                             invalid={formik.touched.url && !!formik.errors.url}
                           />
                           <FormFeedback>{formik.errors.url}</FormFeedback>
+                          {formik.touched.url && formik.errors.url && (
+                            <small className="text-danger">{formik.errors.url}</small>
+                          )}
                         </FormGroup>
                       </Col>
                     </Row>
@@ -1160,17 +1181,48 @@ function Settings({ token, userData, reactive }) {
                                             
 
                     </Row>
+                    {networkErrors && (
+                      <Row>
+                        <Col md="12">
+                          <div className="alert alert-danger">
+                            <strong>Error:</strong> Failed to add case study. Please check the console for details and try again.
+                          </div>
+                        </Col>
+                      </Row>
+                    )}
                     <Row>
                       <div className="update ml-auto mr-auto">
                         <Button
                           className="btn-round"
                           color="primary"
                           type="submit"
+                          disabled={loading}
                         >
-                          Add Case Study
+                          {loading ? (
+                            <>
+                              <Spinner size="sm" className="mr-2" />
+                              Adding...
+                            </>
+                          ) : (
+                            "Add Case Study"
+                          )}
                         </Button>
                       </div>
                     </Row>
+                    {Object.keys(formik.errors).length > 0 && (
+                      <Row>
+                        <Col md="12" className="mt-3">
+                          <div className="alert alert-warning">
+                            <strong>Please fix the following errors:</strong>
+                            <ul className="mb-0 mt-2">
+                              {Object.entries(formik.errors).map(([field, error]) => (
+                                <li key={field}>{field}: {error}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </Col>
+                      </Row>
+                    )}
                     </Form>
                   )}
                 </Formik>

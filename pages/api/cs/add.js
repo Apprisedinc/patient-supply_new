@@ -17,9 +17,11 @@ export default async (req, res) => {
   }
   var url = addData.url;
   // Connect to database
-  const dbUrl = process.env.DB || "mongodb://localhost:27017/apprised-dashboard";
+  const dbUrl = process.env.DB || "mongodb://127.0.0.1:27017/apprised-dashboard";
   const client = new MongoClient(dbUrl, {
-    useUnifiedTopology: true
+    useUnifiedTopology: true,
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000
   });
 
   try {
@@ -33,16 +35,21 @@ export default async (req, res) => {
     if (urlConflict) {
       res.status(409).json({ message: "url already taken" });
     } else {
-      // Set order for new case study (put it at the end)
-      // Get the highest order value and add 1, or default to 0
+      // Set order for new case study (put it at the top - order 0)
+      // Shift all existing case studies down by 1
       const allCases = await col.find({}).toArray();
-      let maxOrder = 0;
+      
+      // Increment all existing orders by 1 to make room at the top
       for (let cs of allCases) {
-        if (cs.order !== undefined && cs.order > maxOrder) {
-          maxOrder = cs.order;
-        }
+        const currentOrder = cs.order !== undefined && cs.order !== null ? cs.order : 999999;
+        await col.updateOne(
+          { _id: cs._id },
+          { $set: { order: currentOrder + 1 } }
+        );
       }
-      addData.order = maxOrder + 1;
+      
+      // New case study gets order 0 (top of the list)
+      addData.order = 0;
 
       // Insert user into database
       const result = await col.insertOne(addData);
@@ -52,10 +59,12 @@ export default async (req, res) => {
     }
   } catch (err) {
     console.error("Add case study error:", err);
+    console.error("Error stack:", err.stack);
+    console.error("Request body:", addData);
     const { response } = err;
     response
-      ? res.status(response.status).json({ message: response.statusText })
-      : res.status(500).json({ message: err.message || "Internal Server Error" });
+      ? res.status(response.status).json({ message: response.statusText, error: err.toString() })
+      : res.status(500).json({ message: err.message || "Internal Server Error", error: err.toString() });
   } finally {
     // Disconnect from database
     if (client) {

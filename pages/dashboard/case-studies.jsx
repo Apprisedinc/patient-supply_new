@@ -1,6 +1,6 @@
 "use strict";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Container,
   Table,
@@ -34,6 +34,14 @@ function Clients({ token, cases = [], reactive, includeArchived = false }) {
   const [showArchived, setShowArchived] = useState(includeArchived);
   const [archiving, setArchiving] = useState(false);
   const [reordering, setReordering] = useState(false);
+  const [featuring, setFeaturing] = useState(false);
+  const [caseStudies, setCaseStudies] = useState(cases);
+  
+  // Update caseStudies when cases prop changes
+  useEffect(() => {
+    setCaseStudies(cases);
+  }, [cases]);
+  
   const toggleDeleteModal = (e, clientId) => {
     console.log(clientId);
     if(clientId) {
@@ -104,31 +112,123 @@ function Clients({ token, cases = [], reactive, includeArchived = false }) {
   };
 
   const reorderCase = async (caseId, direction) => {
+    if (!caseId) {
+      console.error("Error: Case study ID is missing");
+      return;
+    }
+    
+    if (reordering) {
+      console.log("Reorder already in progress, ignoring click");
+      return;
+    }
+    
+    // Find current index in the displayed list
+    const currentIndex = caseStudies.findIndex(cs => cs._id.toString() === caseId.toString());
+    if (currentIndex === -1) {
+      console.error("Case study not found in list");
+      return;
+    }
+    
+    // Calculate target index
+    let targetIndex;
+    if (direction === "up" && currentIndex > 0) {
+      targetIndex = currentIndex - 1;
+    } else if (direction === "down" && currentIndex < caseStudies.length - 1) {
+      targetIndex = currentIndex + 1;
+    } else {
+      console.log("Cannot move in that direction");
+      return;
+    }
+    
+    // Save current state for potential revert
+    const previousState = [...caseStudies];
+    
+    // Optimistically update UI immediately
+    const newCaseStudies = [...caseStudies];
+    const temp = newCaseStudies[currentIndex];
+    newCaseStudies[currentIndex] = newCaseStudies[targetIndex];
+    newCaseStudies[targetIndex] = temp;
+    setCaseStudies(newCaseStudies);
+    
     setReordering(true);
     try {
-      console.log("Reordering case study:", caseId, direction);
       const response = await fetch("/api/cs/reorder", {
         method: "POST",
-        headers: { "Content-Type": "application/json", authorization: JSON.stringify({ token }) },
+        headers: { 
+          "Content-Type": "application/json", 
+          authorization: JSON.stringify({ token }) 
+        },
         body: JSON.stringify({ cid: caseId, direction: direction })
       });
-
-      console.log("Reorder response status:", response.status);
       
-      if (response.status === 200) {
-        const data = await response.json();
+      const responseText = await response.text();
+      let data;
+      try {
+        data = JSON.parse(responseText);
+      } catch (e) {
+        throw new Error("Invalid response from server");
+      }
+      
+      if (response.status === 200 && response.ok) {
         console.log("Reorder successful:", data);
-        window.location.reload();
+        // The optimistic update already happened, so we're done
+        // The order will be correct on next page load
       } else {
-        const errorData = await response.json().catch(() => ({ message: "Unknown error" }));
-        console.error("Reorder error response:", errorData);
-        alert(errorData.message || "Failed to reorder case study. Please try again.");
-        setReordering(false);
+        console.error("Reorder failed:", data);
+        // Revert optimistic update on error
+        setCaseStudies(previousState);
+        alert(data.message || "Failed to reorder case study. Please try again.");
       }
     } catch (err) {
       console.error("Reorder error:", err);
+      // Revert optimistic update on error
+      setCaseStudies(previousState);
       alert("Failed to reorder case study: " + err.message);
+    } finally {
       setReordering(false);
+    }
+  };
+
+  const toggleFeatured = async (caseId, currentFeatured) => {
+    if (!caseId) {
+      alert("Error: Case study ID is missing");
+      return;
+    }
+    
+    setFeaturing(true);
+    const newFeaturedStatus = !currentFeatured;
+    
+    console.log("Toggling featured:", { caseId, currentFeatured, newFeaturedStatus });
+    
+    try {
+      const response = await fetch("/api/cs/featured", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json", 
+          authorization: JSON.stringify({ token }) 
+        },
+        body: JSON.stringify({ cid: caseId, featured: newFeaturedStatus })
+      });
+
+      console.log("Featured API response status:", response.status);
+
+      if (response.status === 200) {
+        const data = await response.json();
+        console.log("Featured updated successfully:", data);
+        alert("Featured status updated! Reloading page...");
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      } else {
+        const errorData = await response.json().catch(() => ({ message: "Unknown error" }));
+        console.error("Featured API error:", errorData);
+        alert(errorData.message || "Failed to update featured status. You can only feature 3 case studies at a time.");
+        setFeaturing(false);
+      }
+    } catch (err) {
+      console.error("Featured toggle error:", err);
+      alert("Failed to update featured status: " + err.message);
+      setFeaturing(false);
     }
   };
 
@@ -165,6 +265,9 @@ function Clients({ token, cases = [], reactive, includeArchived = false }) {
             <th style={{width: "60px"}}>
               Order
             </th>
+            <th style={{width: "100px"}}>
+              Featured
+            </th>
             <th>
               Name
             </th>
@@ -180,35 +283,69 @@ function Clients({ token, cases = [], reactive, includeArchived = false }) {
           </thead>
           <tbody>
             {
-              cases && cases.length > 0 ? (
-                cases.map( (cstudy, index) =>
+              caseStudies && caseStudies.length > 0 ? (
+                caseStudies.map( (cstudy, index) =>
                   (<tr key={cstudy._id || cstudy.title}>
                     <td>
                       <div className="d-flex flex-column align-items-center" style={{minWidth: "50px"}}>
                         <Button 
+                          type="button"
                           color="primary" 
                           size="sm" 
                           className="mb-1"
-                          onClick={() => reorderCase(cstudy._id, "up")}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            console.log("Reorder up clicked:", cstudy._id, "Index:", index);
+                            if (!reordering && index > 0) {
+                              reorderCase(cstudy._id, "up");
+                            }
+                            return false;
+                          }}
                           disabled={reordering || index === 0}
                           title="Move up"
-                          style={{minWidth: "30px", padding: "2px 8px"}}
+                          style={{minWidth: "30px", padding: "2px 8px", cursor: (reordering || index === 0) ? "not-allowed" : "pointer"}}
                         >
                           <i className="fa fa-arrow-up"></i>
                         </Button>
                         <span className="text-muted my-1" style={{fontSize: "12px", fontWeight: "bold"}}>{index + 1}</span>
                         <Button 
+                          type="button"
                           color="primary" 
                           size="sm" 
                           className="mt-1"
-                          onClick={() => reorderCase(cstudy._id, "down")}
-                          disabled={reordering || index === cases.length - 1}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            console.log("Reorder down clicked:", cstudy._id, "Index:", index);
+                            if (!reordering && index < cases.length - 1) {
+                              reorderCase(cstudy._id, "down");
+                            }
+                            return false;
+                          }}
+                          disabled={reordering || index === caseStudies.length - 1}
                           title="Move down"
-                          style={{minWidth: "30px", padding: "2px 8px"}}
+                          style={{minWidth: "30px", padding: "2px 8px", cursor: (reordering || index === caseStudies.length - 1) ? "not-allowed" : "pointer"}}
                         >
                           <i className="fa fa-arrow-down"></i>
                         </Button>
                       </div>
+                    </td>
+                    <td>
+                      <Button 
+                        color={cstudy.featured === true ? "success" : "secondary"} 
+                        size="sm"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleFeatured(cstudy._id, cstudy.featured === true);
+                        }}
+                        disabled={featuring}
+                        title={cstudy.featured === true ? "Featured on homepage (click to unfeature)" : "Click to feature on homepage"}
+                        style={{minWidth: "80px", cursor: featuring ? "not-allowed" : "pointer"}}
+                      >
+                        <i className={`fa fa-${cstudy.featured === true ? "star" : "star-o"}`}></i> {cstudy.featured === true ? "Yes" : "No"}
+                      </Button>
                     </td>
                     <td>
                     {cstudy.title}
@@ -236,7 +373,7 @@ function Clients({ token, cases = [], reactive, includeArchived = false }) {
                 )
               ) : (
                 <tr>
-                  <td colSpan="5" className="text-center">
+                  <td colSpan="7" className="text-center">
                     No case studies found. {!process.env.DB && "MongoDB is not configured."}
                   </td>
                 </tr>

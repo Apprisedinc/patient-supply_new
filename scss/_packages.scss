@@ -769,15 +769,36 @@
   .site-screens {
     .site-screen-mobile.aos-animate {
       .site-screen-mobile-inner {
-        transition: all 15s ease 1s;
-
-        background-position: bottom center;
+        animation: scrollDownThenTopMobileSlider 16s ease 1s forwards;
       }
     }
     .site-screen-desktop.aos-animate {
       .site-screen-desktop-inner {
-        transition: all 15s ease 1s;
+        animation: scrollDownThenTopDesktopSlider 16s ease 1s forwards;
+      }
+    }
+    
+    @keyframes scrollDownThenTopMobileSlider {
+      0% {
+        background-position: center top;
+      }
+      50% {
+        background-position: center bottom;
+      }
+      100% {
+        background-position: center top;
+      }
+    }
+    
+    @keyframes scrollDownThenTopDesktopSlider {
+      0% {
+        background-position: top center;
+      }
+      50% {
         background-position: bottom center;
+      }
+      100% {
+        background-position: top center;
       }
     }
   }
@@ -802,6 +823,23 @@
       background-position: top center;
       transition: all 1s ease;
     }
+    
+    // Animation for desktop when in view
+    .site-screen-desktop.aos-animate .site-screen-desktop-inner {
+      animation: scrollDownThenTopDesktop 16s ease 1s forwards;
+    }
+    
+    @keyframes scrollDownThenTopDesktop {
+      0% {
+        background-position: top center;
+      }
+      50% {
+        background-position: bottom center;
+      }
+      100% {
+        background-position: top center;
+      }
+    }
 
   }
   .site-screen-mobile {
@@ -819,8 +857,25 @@
       background-color: white;
       border-radius: 5%;
       background-size: cover;
-      background-position: center 0px;
+      background-position: center top;
       overflow: hidden;
+    }
+    
+    // Animation for mobile when in view
+    .site-screen-mobile.aos-animate .site-screen-mobile-inner {
+      animation: scrollDownThenTopMobile 16s ease 1s forwards;
+    }
+    
+    @keyframes scrollDownThenTopMobile {
+      0% {
+        background-position: center top;
+      }
+      50% {
+        background-position: center bottom;
+      }
+      100% {
+        background-position: center top;
+      }
     }
 
 
