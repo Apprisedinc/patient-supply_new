@@ -26,7 +26,6 @@ const Funnel = dynamic(
 
 // Import  Images
 import topDots from '../../images/conversion/top-dots.png';
-import topBg from '../../images/conversion/header.jpg';
 import topImage from '../../images/conversion/framework.png';
 import topFeature1 from '../../images/landing/top-feature-1.jpg';
 import topFeature2 from '../../images/landing/top-feature-2.jpg';
@@ -58,8 +57,8 @@ class Slider extends Component {
     render() {
         return (
             <React.Fragment>
-{   /*         <YoutubeBackground className="bg-video" videoId={'COv-TEtLrAg'} overlay={'rgb(0,21,171,0.73)'}            > */}
-            <section className=" bg-half-170 border-bottom d-table w-100 " id="conversion" style={{backgroundImage: "url("+topBg  +")"}}>
+            <YoutubeBackground className="bg-video" videoId="COv-TEtLrAg" overlay="rgba(0,21,171,0.73)">
+            <section className="bg-half-170 border-bottom d-table w-100" id="conversion">
                     <div class="circles circle-1"></div>
                     <div class="circles circle-2"></div>
                     <img src={topDots} className=" mover top-dots" alt="" />
@@ -88,6 +87,7 @@ class Slider extends Component {
 </ScrollspyNav>
 
                 </section>
+            </YoutubeBackground>
             </React.Fragment>
         );
     }

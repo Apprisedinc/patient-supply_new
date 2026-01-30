@@ -253,7 +253,7 @@ class Testi extends Component {
                               </div>
                             </Col>
                             <Col lg="6" className="d-none d-lg-block text-right">
-                              <Link href="portfolio"><a className="h6 text-white font-weight-normal">See All Projects <i className="mdi mdi-arrow-right"/></a></Link>
+                              <Link href="/portfolio"><a className="h6 text-white font-weight-normal">See All Projects <i className="mdi mdi-arrow-right"/></a></Link>
                             </Col>
                           </Row>
                           </div>

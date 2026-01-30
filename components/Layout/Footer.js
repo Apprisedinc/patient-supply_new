@@ -60,7 +60,7 @@ class Footer extends Component {
                         <Row className="align-items-center">
                             <Col sm="6">
                                 <div className="text-sm-left">
-                                    <p className="mb-0">© 2022 <Link href="/" ><a className="text-white">Apprised Marketing</a></Link>.</p>
+                                    <p className="mb-0">© {new Date().getFullYear()} <Link href="/" ><a className="text-white">Apprised Marketing</a></Link>.</p>
                                 </div>
                             </Col>
 

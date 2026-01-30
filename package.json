@@ -8,6 +8,7 @@
     "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider next build",
     "export": "next export",
     "start-2": "next start",
+    "start:prod": "cross-env NODE_ENV=production node server-2.js",
     "dev": "cross-env NODE_ENV=development NODE_TLS_REJECT_UNAUTHORIZED='0' NODE_OPTIONS=--openssl-legacy-provider node server-2.js",
     "start": "node server.js"
   },
