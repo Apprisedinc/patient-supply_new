@@ -1,18 +1,19 @@
 // PM2 Ecosystem Configuration File
-// Use with: pm2 start ecosystem.config.js
+// On server: pm2 start ecosystem.config.js
+// cwd is the directory where you run pm2 (your app folder).
 
 module.exports = {
   apps: [{
     name: 'apprised-marketing',
-    script: 'npm',
-    args: 'start',
-    cwd: '/home/bitnami/apprised-marketing', // Update this path to your project directory
+    script: 'server-production.js',
+    cwd: process.cwd(),
     instances: 1,
     autorestart: true,
     watch: false,
     max_memory_restart: '500M',
     env: {
       NODE_ENV: 'production',
+      PORT: '3000',
       NODE_OPTIONS: '--openssl-legacy-provider'
     },
     error_file: './logs/pm2-error.log',
