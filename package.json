@@ -9,7 +9,9 @@
     "start-2": "next start",
     "dev": "cross-env NODE_ENV=development NODE_TLS_REJECT_UNAUTHORIZED='0' NODE_OPTIONS=--openssl-legacy-provider node server-2.js",
     "start": "node server.js",
-    "start:prod": "node server-production.js"
+    "start:prod": "node server-production.js",
+    "case-studies:export": "node export-case-studies.js",
+    "case-studies:import": "node import-case-studies.js case-studies-export.json"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.1.1",
