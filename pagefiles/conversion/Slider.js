@@ -67,8 +67,8 @@ class Slider extends Component {
                                 <Row className="align-items-center">
                                 <Col lg="6" md="6" className="slider-left">
                                     <div className="title-heading mt-4">
-                                        <h1 className="main-title text-white mb-3">The Conversion Driven Website Framework</h1>
-                                        <p className="main-desc  ">A revolutionary framework to attract, capture, nurture and convert cold prospects into high paying clients.</p>
+                                        <h1 className="main-title text-white mb-3">Dental Websites That Book Appointments</h1>
+                                        <p className="main-desc  ">A proven framework to attract, capture, nurture and convert website visitors into new patient appointments for your dental practice.</p>
                                     </div>
                                 </Col>
                                 <Col lg={{size:"6"}} md={{size:"6"}} className="landing-top-right p-0 m-0 " >

@@ -37,8 +37,8 @@ class Cta extends Component {
                         <Row className="justify-content-center">
                             <Col xs="12" lg="8" className="text-center">
                                 <div className="section-title">
-                                    <p className="h4 title title-dark text-white text-uppercase mb-2">Stop leaving money on the table.</p>
-                                    <p className="text-white para-desc mx-auto mb-5">We're a next level advertising team that has proven experience and results. Learn more below.</p>
+                                    <p className="h4 title title-dark text-white text-uppercase mb-2">Stop leaving new patients on the table.</p>
+                                    <p className="text-white para-desc mx-auto mb-5">We're a dental marketing team with proven experience helping practices grow. Learn more below.</p>
                                      <a  onClick={this.openModal} href="#" className="play-btn  mt-2 video-play-icon">
                                           <i className="mdi mdi-play title-dark text-white"></i>
                                     </a>

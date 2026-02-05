@@ -71,7 +71,7 @@ class SocialAds extends Component {
             <React.Fragment>
                 {/* render section */}
                 <Head>
-                    <title>Social Media Management | Apprised Marketing | Internet Marketing Services Clarence, NY</title>
+                    <title>Social Media for Dentists | Facebook & Instagram Ads for Dental Practices</title>
                     <meta name="description" content="Don’t wait for clients to find you.  Meet them where they are on the worldwide network of over 1 billion users and growing.  Give us a call for paid social media & internet marketing solutions!" />
                     <link rel='icon' href='/favicon.ico' />
                 </Head>

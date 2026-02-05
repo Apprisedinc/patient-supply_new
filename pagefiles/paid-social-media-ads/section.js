@@ -13,8 +13,8 @@ class Section extends Component {
                         <Row className="align-items-center pt-5">
                             <Col lg="7" md="6">
                                 <div className="title-heading">
-                                    <h1 className="heading mb-3">Facebook & Instagram <br/> Ad Management</h1>
-                                    <p className="para-desc text-muted">Turn millions of Facebook and Instagram users into customers with highly customized paid social advertising campaigns.</p>
+                                    <h1 className="heading mb-3">Social Media for<br/> Dental Practices</h1>
+                                    <p className="para-desc text-muted">Turn local Facebook and Instagram users into new patients with highly customized social advertising campaigns for dental practices.</p>
                                     <div className="mt-4 pt-2">
                                         <a href="#" onClick={this.props.action} className="btn btn-primary">Get a Quote</a>
                                     </div>

@@ -31,7 +31,7 @@ class FeatureDescription extends Component {
                       <div className="section-title ml-lg-4">
                           <p className="h3 mb-3">Get a <u>Free Month</u> of Ads</p>
                           <div className="great-business" >
-                           <div className="h5">Does this describe you?</div>
+                           <div className="h5">Does this describe your practice?</div>
                            <Row className="describe-icons">
                                {
                                    this.props.advantages.map((facility, key) =>
@@ -50,12 +50,12 @@ class FeatureDescription extends Component {
                          
                            </div>
                            <p className="describe-text  my-3 "  >If so, <b>we're here to help!</b></p>
-                           <p className="describe-text  my-3 " >Helping companies reach new levels is <span className="text-primary"><br className="d-none d-sm-block" /><b>our job</b></span>.</p>
+                           <p className="describe-text  my-3 " >Helping dental practices reach new levels is <span className="text-primary"><br className="d-none d-sm-block" /><b>our job</b></span>.</p>
 
                       </div>
                       <div className="text-left">
                                     <Link href="/marketing-assessment" >
-                                            <a className="btn px-3 btn-primary" data-aos="fade-right" data-aos-duration="800" data-aos-delay="400">Get a Free Month of Ads<i className="mdi mdi-arrow-right"></i></a>
+                                            <a className="btn px-3 btn-primary" data-aos="fade-right" data-aos-duration="800" data-aos-delay="400">Get a Free Month of Dental Ads<i className="mdi mdi-arrow-right"></i></a>
                                             
                                         </Link>
                                     </div>

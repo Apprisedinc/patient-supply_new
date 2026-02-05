@@ -88,7 +88,7 @@ class Features extends Component {
                             <Col lg="6" md="6" className="pt-2 mt-sm-0 pt-sm-0">
                                 <div className="section-title ml-lg-4">
                                 <p className="h2 text-uppercase  mb-2">Why Apprised Marketing?</p>
-                                <p className="">We dont just create websites and digital marketing campaigns.  We create world class marketing experiences, that attract, capture and nurture your clients to a buying behavior.</p>
+                                <p className="">We don't just create websites and digital marketing campaigns. We create world class marketing experiences that attract, capture and nurture patients into booking appointments at your dental practice.</p>
                                 <ul className="list-unstyled feature-list h3 mb-2 font-weight-bold" name="featurelines">
                                     {
                                         this.state.features_Line.map((feature, key) =>

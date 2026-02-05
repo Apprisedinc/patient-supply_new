@@ -30,7 +30,7 @@ class Footer extends Component {
                         <Row>
                             <Col lg="5" xs="12" className="mb-0 mb-md-4 pb-0 pb-md-2" name="footercolumn">
                                 <Link href="/"><a className={this.props.isLight ? "logo-footer text-dark" : "logo-footer"} ><img src={logo} className="logo-img" /></a></Link>
-                                <p className={this.props.isLight ? "mt-4" : "mt-4 text-white"}>Apprised Marketing is a full-stack digital marketing agency. We hand build websites and integrate performance-focused solutions to help launch, scale, and ignite businesses of all sizes and industries.</p>
+                                <p className={this.props.isLight ? "mt-4" : "mt-4 text-white"}>Apprised Marketing helps dental practices get more new patients with SEO, PPC, social media, and conversion-focused websites. We hand build solutions to help launch, scale, and grow dental practices.</p>
                                 <div><a className="text-white mt-3" href="mailto:hello@apprisedmarketing.com"><i className="mdi mdi-email mr-2 mdi-24px" title="Facebook"></i> hello@apprisedmarketing.com</a></div>
                                 <div><a className="text-white mt-3 mr-3" href="tel:7168170346"><i className="mdi mdi-phone mr-2 mdi-24px" title="Facebook"></i> (716) 817-0346</a></div>
                                 <p className="text-white mt-3">9735 Main St Suite C1, Clarence, NY 14031, United States</p>

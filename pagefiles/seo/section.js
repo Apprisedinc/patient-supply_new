@@ -41,8 +41,8 @@ class Section extends Component {
                         <Row className="justify-content-center">
                             <Col md="9" className="text-center mt-0 mt-md-5 pt-0 pt-md-5">
                                 <div className="title-heading margin-top-100">
-                                      <h1 className="heading mb-3" data-aos="fade-up" data-aos-duration="1000"><span className="text-primary">Organic</span> Search Engine Marketing</h1>
-                                    <p className="para-desc mx-auto" data-aos="fade-up" data-aos-duration="1400">Your business can use SEO to drive customers and leads to your website, enabling you to be found online when people search for what you offer.</p>
+                                      <h1 className="heading mb-3" data-aos="fade-up" data-aos-duration="1000"><span className="text-primary">Dental</span> SEO Services</h1>
+                                    <p className="para-desc mx-auto" data-aos="fade-up" data-aos-duration="1400">Your dental practice can use SEO to drive new patients to your website, enabling you to be found online when people search for "dentist near me" and other dental services.</p>
                                     <div className="text-center subcribe-form mt-4 pt-2" data-aos="fade-up" data-aos-duration="1800">
                                     <h1 className="heading mb-3" data-aos="fade-up" data-aos-duration="1000"><span className="text-primary">What is</span> SEO? ⬇️ </h1>
                                     </div>

@@ -1,4 +1,5 @@
 import React from 'react'
+import Head from 'next/head'
 import Homepage from '../pagefiles/new-home'
 import fetch from "isomorphic-unfetch";
 

@@ -146,8 +146,8 @@ class Index extends Component {
         return (
             <React.Fragment>
             <Head>
-              <title>Blueprint | SEO Services & Internet Marketing Solutions Clarence, NY</title>
-              <meta name="description" content="After years of research, testing and development, our marketing framework has developed strategies and provided technical requirements which are not met by any other blueprint on the market." />
+              <title>Dental Websites That Convert | Website Design for Dental Practices</title>
+              <meta name="description" content="After years of research and testing, our dental website framework converts visitors into new patient appointments. We build conversion-focused websites specifically for dental practices." />
               <link rel='icon' href='/favicon.ico' />
             </Head>
             <Nav/>

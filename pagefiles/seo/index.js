@@ -59,7 +59,7 @@ class SaasOnepage extends Component {
     return (
       <React.Fragment>
         <Head>
-          <title>SEO Services Clarence, NY | Search Engine Optimization & Organic Traffic, Clarence, NY</title>
+          <title>Dental SEO Services | Get Found When Patients Search for Dentists</title>
           <meta name="description" content="Using the presence of organic SEO techniques, we’ve helped hundreds of businesses turn new leads into lifetime customers on Google. Contact us for SEO Services!" />
           <link rel='icon' href='/favicon.ico' />
           <script type="application/ld+json" dangerouslySetInnerHTML={{
@@ -69,17 +69,17 @@ class SaasOnepage extends Component {
                       "@type": "FAQPage",
                       "mainEntity": [{
                         "@type": "Question",
-                        "name": "How Do I Know If My company qualifies for your SEO services?",
+                        "name": "How Do I Know If My dental practice qualifies for your SEO services?",
                         "acceptedAnswer": {
                           "@type": "Answer",
-                          "text": "You can simply make an inquiry and we will analyze the current situation of your business or company and assess whether it fits with the kind of businesses we are experienced working with."
+                          "text": "You can simply make an inquiry and we will analyze the current situation of your dental practice and assess whether it fits with the kind of practices we are experienced working with."
                         }
                       },{
                         "@type": "Question",
                         "name": "What happens when I send a request?",
                         "acceptedAnswer": {
                           "@type": "Answer",
-                          "text": "As soon as we can, we will take a look at your request, analyze and assess your business and if you qualify to be our client, we will contact you for the next steps."
+                          "text": "As soon as we can, we will take a look at your request, analyze and assess your dental practice and if you qualify to be our client, we will contact you for the next steps."
                         }
                       },{
                         "@type": "Question",

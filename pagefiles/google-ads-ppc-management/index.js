@@ -69,7 +69,7 @@ class Index extends Component {
         return (
             <React.Fragment>
                 <Head>
-                    <title>PPC Services Clarence, NY | Pay-Per-Click Advertising (PPC), Clarence, NY</title>
+                    <title>Dental PPC Services | Google Ads for Dentists & New Patient Ads</title>
                     <meta name="description" content="Using PPC techniques, we’ve discovered the best ways convert paid traffic to high paying customers! Contact us for Pay-Per-Click Services!" />
                     <link rel='icon' href='/favicon.ico' />
                 </Head>

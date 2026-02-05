@@ -22,13 +22,13 @@ class Features extends Component {
         super(props);
         this.state = {
             features : [
-                { id : 1, imgUrl : seo, title : "Search Engine Optimization", description : "Facts: 97% of consumers google for answers and services and 75% click the top 5 results.", link:"/search-engine-optimization", h3: true },
-                { id : 2, imgUrl : websiteDevelopment, title : "Website Development", description : "We build conversion driven websites, that convert your buyer, regardless of there buying stage.", link: "/conversion-driven-website", h3: true },
+                { id : 1, imgUrl : seo, title : "Search Engine Optimization", description : "When patients search 'dentist near me' or 'cosmetic dentistry,' your practice needs to be found. We get you ranked in the top results.", link:"/search-engine-optimization", h3: true },
+                { id : 2, imgUrl : websiteDevelopment, title : "Website Development", description : "We build conversion-driven dental websites that turn visitors into new patient appointments, regardless of their stage in the decision process.", link: "/conversion-driven-website", h3: true },
 
-                { id : 3, imgUrl : googleAds, title : "Google PPC Ads Management", description : "PPC advertising (Google Ads, Bing Ads, etc.) is the most profitable and popular form of online advertising.", link:"/google-ads-ppc-management", h3: true },
-                { id : 4, imgUrl : websiteDevelopment, title : "Social Media", description : "We build conversations with your customers so that when they are in the market, they think of you.", link: "/social-media-management", h3: true },
-                { id : 5, imgUrl : seo, title : "Content Creation", description : "We manage your social media posts so you can manage your business. 24/7 Management.", link: "/content-creation", buttonText:"Free Trial", h3: true },
-                { id : 6, imgUrl : googleAds, title : "Reputation Management", description : "We all know Google reviews are important but aren't easy to get.  We streamline the review generation process with our in house software.", link: "#", buttonText:"Get Demo", action: this.props.action  },
+                { id : 3, imgUrl : googleAds, title : "Google PPC Ads Management", description : "Google Ads are the fastest way to fill your schedule with new patients. We manage campaigns that deliver real appointments.", link:"/google-ads-ppc-management", h3: true },
+                { id : 4, imgUrl : websiteDevelopment, title : "Social Media", description : "We build trust and relationships with your community so when patients need a dentist, they think of your practice first.", link: "/social-media-management", h3: true },
+                { id : 5, imgUrl : seo, title : "Content Creation", description : "We manage your social media content so you can manage your practice. 24/7 Management keeps your online presence active.", link: "/content-creation", buttonText:"Free Trial", h3: true },
+                { id : 6, imgUrl : googleAds, title : "Reputation Management", description : "Patient reviews are critical for dental practices. We streamline the review generation process with our in-house software to build your reputation.", link: "#", buttonText:"Get Demo", action: this.props.action  },
             ]
         }
     }
